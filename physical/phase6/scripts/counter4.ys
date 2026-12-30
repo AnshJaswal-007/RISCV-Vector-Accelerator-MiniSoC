@@ -1,0 +1,14 @@
+read_liberty -lib physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog physical/phase6/validation/counter4.v
+hierarchy -check -top counter4
+proc; opt; check -assert
+fsm; opt
+memory; opt
+flatten; opt
+techmap; opt
+dfflibmap -liberty physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -D 10000 -liberty physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+clean -purge
+check -assert
+tee -o reports/physical/phase6/logs/counter4.sky130.stat.txt stat -liberty physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr -noexpr -nohex physical/phase6/netlists/counter4.sky130.mapped.v

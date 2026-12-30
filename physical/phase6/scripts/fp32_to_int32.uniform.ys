@@ -1,0 +1,14 @@
+read_liberty -lib physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog rtl/fp32_to_int32.v
+hierarchy -check -top fp32_to_int32
+proc; opt; check -assert
+fsm; opt
+memory; opt
+flatten; opt
+techmap; opt
+dfflibmap -liberty physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib -script +strash;dretime;map
+clean -purge
+check -assert
+tee -o reports/physical/phase6/logs/fp32_to_int32.sky130.stat.txt stat -liberty physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr -noexpr -nohex physical/phase6/netlists/fp32_to_int32.sky130.mapped.v

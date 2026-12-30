@@ -1,0 +1,14 @@
+read_liberty -lib physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog rtl/integer_alu.v rtl/fp32_add_sub.v rtl/fp32_mul.v rtl/fp32_to_int32.v rtl/fp32_div_iterative.v rtl/optimized/unified_alu_opt.v rtl/optimized/vector_unified_alu_opt.v rtl/optimized/vector_accel_mmio_opt.v
+hierarchy -check -top vector_accel_mmio_opt
+proc; opt; check -assert
+fsm; opt
+memory; opt
+flatten; opt
+techmap; opt
+dfflibmap -liberty physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib -script +strash;dretime;map
+clean -purge
+check -assert
+tee -o reports/physical/phase6/logs/vector_accel_mmio_opt.sky130.stat.txt stat -liberty physical/phase6/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr -noexpr -nohex physical/phase6/netlists/vector_accel_mmio_opt.sky130.mapped.v

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380">
+<defs><marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1B365D"/></marker><marker id="arrT" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2A9D8F"/></marker></defs>
+<rect width="880" height="380" fill="#FFFFFF"/>
+<text x="440.0" y="28" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16.5" font-weight="bold" fill="#1F2933">E. Hardware-Software Execution Sequence (Fast Checked Call)</text>
+<text x="440.0" y="47" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.8" fill="#5C6B73">C Driver (vector_accel_fast.c) -> PicoRV32 -> vector_accel_mmio_fast -> vector_unified_alu_opt</text>
+<rect x="32" y="68" width="136" height="40" rx="5" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+<text x="100" y="85" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#1B365D">C Firmware</text>
+<text x="100" y="98" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#1B365D">(vaccel_fast_*)</text>
+<line x1="100" y1="108" x2="100" y2="352" stroke="#D0D7DE" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="232" y="68" width="136" height="40" rx="5" fill="#FFFFFF" stroke="#2E6DA4" stroke-width="2"/>
+<text x="300" y="85" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#2E6DA4">PicoRV32</text>
+<text x="300" y="98" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#2E6DA4">(u_cpu, RV32I)</text>
+<line x1="300" y1="108" x2="300" y2="352" stroke="#D0D7DE" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="452" y="68" width="136" height="40" rx="5" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="2"/>
+<text x="520" y="85" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#2A9D8F">Fast MMIO</text>
+<text x="520" y="98" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#2A9D8F">(u_accel)</text>
+<line x1="520" y1="108" x2="520" y2="352" stroke="#D0D7DE" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="677" y="68" width="136" height="40" rx="5" fill="#FFFFFF" stroke="#D9822B" stroke-width="2"/>
+<text x="745" y="85" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#D9822B">4-Lane Vec ALU</text>
+<text x="745" y="98" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#D9822B">(4x div_iter)</text>
+<line x1="745" y1="108" x2="745" y2="352" stroke="#D0D7DE" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="100" y1="132" x2="300" y2="132" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="200.0" y="127" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">Validate args (null/op&lt;=15)</text>
+<line x1="300" y1="158" x2="520" y2="158" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="410.0" y="153" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">4x SW FAST_A_W0..3 (0x80..8C)</text>
+<line x1="300" y1="184" x2="520" y2="184" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="410.0" y="179" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">4x SW FAST_B_W0..3 (0x90..9C)</text>
+<line x1="300" y1="210" x2="520" y2="210" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="410.0" y="205" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">SW FAST_EXEC=op (0xA0) [CPU stalls]</text>
+<line x1="520" y1="238" x2="745" y2="238" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="632.5" y="233" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">LOAD_A -&gt; LOAD_B -&gt; exec_valid</text>
+<line x1="745" y1="266" x2="520" y2="266" stroke="#2A9D8F" stroke-width="1.8" marker-end="url(#arrT)"/>
+<text x="632.5" y="261" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">resp_valid (all 4 lanes atomic)</text>
+<line x1="520" y1="292" x2="300" y2="292" stroke="#2A9D8F" stroke-width="1.8" marker-end="url(#arrT)"/>
+<text x="410.0" y="287" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">mem_ready=1 (snap + DONE=1)</text>
+<line x1="300" y1="318" x2="520" y2="318" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="410.0" y="313" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">LW STATUS (PROTO_ERR then DONE)</text>
+<line x1="300" y1="344" x2="520" y2="344" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="410.0" y="339" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">4x LW RES_W0..3 + 1x LW FLAGS*</text>
+<text x="440.0" y="370" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" fill="#5C6B73">*Full single-vector API decodes/returns FLAGS; checked batch helpers read/discard FLAGS; result-only helpers omit FLAGS read.</text>
+</svg>

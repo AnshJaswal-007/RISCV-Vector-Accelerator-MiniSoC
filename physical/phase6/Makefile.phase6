@@ -1,0 +1,41 @@
+# Phase 6 standalone Makefile (keeps frozen root Makefile completely untouched)
+# Usage: make -f physical/phase6/Makefile.phase6 <target>
+
+.PHONY: validate synth-sky130 gls figures manifest verify-5c
+
+verify-5c:
+	sha256sum -c --quiet reports/final_evaluation/artifact_integrity.sha256
+	@echo "Phase 5C manifest (117 files): OK"
+	git -C reference_upstream rev-parse HEAD
+	git -C third_party/picorv32 rev-parse HEAD
+
+validate:
+	iverilog -g2001 -Wall -o physical/phase6/validation/tb_counter4.vvp physical/phase6/validation/counter4.v physical/phase6/validation/tb_counter4.v
+	vvp physical/phase6/validation/tb_counter4.vvp > reports/physical/phase6/logs/counter4_rtl.run.log
+	verilator --lint-only -Wall --language 1364-2001 --top-module counter4 physical/phase6/validation/counter4.v
+	@cat reports/physical/phase6/logs/counter4_rtl.run.log
+
+synth-sky130:
+	python3 physical/phase6/scripts/synth_sky130_uniform.py
+
+gls:
+	iverilog -g2001 -DFUNCTIONAL -DUNIT_DELAY=#0 -o physical/phase6/validation/gls_counter4.vvp physical/phase6/pdk/sky130_fd_sc_hd_gls.v physical/phase6/netlists/counter4.sky130.mapped.v physical/phase6/validation/tb_counter4.v
+	vvp physical/phase6/validation/gls_counter4.vvp > reports/physical/phase6/logs/gls_counter4.run.log
+	iverilog -g2001 -DFUNCTIONAL -DUNIT_DELAY=#0 -o physical/phase6/validation/gls_fp32_to_int32.vvp physical/phase6/pdk/sky130_fd_sc_hd_gls.v physical/phase6/netlists/fp32_to_int32.sky130.mapped.v physical/phase6/validation/tb_gls_fp32_to_int32.v
+	vvp physical/phase6/validation/gls_fp32_to_int32.vvp > reports/physical/phase6/logs/gls_fp32_to_int32.run.log
+	iverilog -g2001 -DFUNCTIONAL -DUNIT_DELAY=#0 -o physical/phase6/validation/gls_fp32_add_sub.vvp physical/phase6/pdk/sky130_fd_sc_hd_gls.v physical/phase6/netlists/fp32_add_sub.sky130.mapped.v physical/phase6/validation/tb_gls_fp32_add_sub.v
+	vvp physical/phase6/validation/gls_fp32_add_sub.vvp > reports/physical/phase6/logs/gls_fp32_add_sub.run.log
+	iverilog -g2001 -DFUNCTIONAL -DUNIT_DELAY=#0 -o physical/phase6/validation/gls_fp32_mul.vvp physical/phase6/pdk/sky130_fd_sc_hd_gls.v physical/phase6/netlists/fp32_mul.sky130.mapped.v physical/phase6/validation/tb_gls_fp32_mul.v
+	vvp physical/phase6/validation/gls_fp32_mul.vvp > reports/physical/phase6/logs/gls_fp32_mul.run.log
+	iverilog -g2001 -DFUNCTIONAL -DUNIT_DELAY=#0 -o physical/phase6/validation/gls_fp32_div_128.vvp physical/phase6/pdk/sky130_fd_sc_hd_gls.v physical/phase6/netlists/fp32_div.sky130.mapped.v physical/phase6/validation/tb_gls_fp32_div_128.v
+	vvp physical/phase6/validation/gls_fp32_div_128.vvp > reports/physical/phase6/logs/gls_fp32_div_128.run.log
+	iverilog -g2001 -DFUNCTIONAL -DUNIT_DELAY=#0 -o physical/phase6/validation/gls_fp32_div_iter.vvp physical/phase6/pdk/sky130_fd_sc_hd_gls.v physical/phase6/netlists/fp32_div_iterative.sky130.mapped.v physical/phase6/validation/tb_gls_fp32_div_iter.v
+	vvp physical/phase6/validation/gls_fp32_div_iter.vvp > reports/physical/phase6/logs/gls_fp32_div_iter.run.log
+	iverilog -g2001 -DFUNCTIONAL -DUNIT_DELAY=#0 -o physical/phase6/validation/gls_unified_alu_opt.vvp physical/phase6/pdk/sky130_fd_sc_hd_gls.v physical/phase6/netlists/unified_alu_opt.sky130.mapped.v physical/phase6/validation/tb_gls_unified_alu_opt.v
+	vvp physical/phase6/validation/gls_unified_alu_opt.vvp > reports/physical/phase6/logs/gls_unified_alu_opt.run.log
+
+figures:
+	python3 physical/phase6/scripts/gen_phase6_figures.py
+
+manifest:
+	python3 physical/phase6/scripts/gen_phase6_reports.py

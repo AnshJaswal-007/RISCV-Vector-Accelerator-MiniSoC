@@ -1,0 +1,14 @@
+RISC-V Vector Accelerator Mini-SoC
+Copyright 2026 Ansh Jaswal
+
+This product contains original RTL, firmware, testbenches, scripts, figures,
+and documentation licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository does NOT relicense any third-party or upstream-derived code.
+See THIRD_PARTY_NOTICES.md for full attribution, copyright notices, pinned
+upstream commits, and licenses for:
+  - Baungarten-CINVESTAV vector_accelerator_unit_for_caravel (Apache-2.0)
+  - Efabless Corporation Caravel template/macros (Apache-2.0), including
+    modified rtl/caravel/user_defines.v and rtl/caravel/user_project_wrapper.v
+  - YosysHQ PicoRV32 (ISC License, Copyright 2015 - 2021 Claire Xenia Wolf)
+  - SkyWater SKY130 HD Liberty & Verilog models (Apache-2.0)

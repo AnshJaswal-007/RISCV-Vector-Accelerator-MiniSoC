@@ -1,0 +1,22 @@
+phase,module,verification_type,checks,passed,failed,unexpected_xz,status,source_log,notes
+6A,counter4,RTL_sim_and_lint,20,20,0,N/A,PASS,reports/physical/phase6/logs/counter4_rtl.run.log,iverilog -g2001 -Wall + verilator --lint-only -Wall
+6B,counter4,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/counter4.sky130.yosys.log,cells=29 area=188.931 um2 seq=4 unmapped=0 latches=0 peak=38.15 MB
+6B,fp32_div_iterative,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/fp32_div_iterative.sky130.yosys.log,cells=2911 area=17302.845 um2 seq=197 unmapped=0 latches=0 peak=46.40 MB
+6B,fp32_div,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/fp32_div.sky130.yosys.log,cells=13507 area=67813.789 um2 seq=0 unmapped=0 latches=0 peak=82.89 MB
+6B,fp32_to_int32,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/fp32_to_int32.sky130.yosys.log,cells=1107 area=5537.811 um2 seq=0 unmapped=0 latches=0 peak=40.55 MB
+6B,fp32_add_sub,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/fp32_add_sub.sky130.yosys.log,cells=2569 area=12613.347 um2 seq=0 unmapped=0 latches=0 peak=44.54 MB
+6B,fp32_mul,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/fp32_mul.sky130.yosys.log,cells=7504 area=40194.800 um2 seq=0 unmapped=0 latches=0 peak=58.89 MB
+6B,integer_alu,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/integer_alu.sky130.yosys.log,cells=12934 area=68080.294 um2 seq=0 unmapped=0 latches=0 peak=76.79 MB
+6B,unified_alu_opt,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/unified_alu_opt.sky130.yosys.log,cells=22161 area=123748.685 um2 seq=239 unmapped=0 latches=0 peak=174.77 MB
+6B,unified_alu,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/unified_alu.sky130.yosys.log,cells=29641 area=159340.320 um2 seq=0 unmapped=0 latches=0 peak=232.87 MB
+6B,vector_unified_alu_opt,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/vector_unified_alu_opt.sky130.yosys.log,cells=91187 area=512780.547 um2 seq=1503 unmapped=0 latches=0 peak=674.77 MB
+6B,vector_accel_mmio_fast,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/vector_accel_mmio_fast.sky130.yosys.log,cells=94375 area=539974.128 um2 seq=2084 unmapped=0 latches=0 peak=720.78 MB
+6B,vector_accel_mmio_opt,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/vector_accel_mmio_opt.sky130.yosys.log,cells=92576 area=526319.782 um2 seq=1815 unmapped=0 latches=0 peak=709.09 MB
+6B,vector_accel_mmio,SKY130_tech_map,1,1,0,N/A,PASS,reports/physical/phase6/logs/vector_accel_mmio.sky130.yosys.log,cells=121253 area=660554.774 um2 seq=567 unmapped=0 latches=0 peak=875.97 MB
+6B,counter4,SKY130_mapped_GLS,20,20,0,0,PASS,reports/physical/phase6/logs/gls_counter4.run.log,20/20 mapped counter4 checks (UNIT_DELAY undefined -> #0 equiv)
+6B,fp32_to_int32,SKY130_mapped_GLS,2559,2559,0,0,PASS,reports/physical/phase6/logs/gls_fp32_to_int32.run.log,"All 2559 Phase 3D golden vectors, 0 X/Z"
+6B,fp32_add_sub,SKY130_mapped_GLS,2094,2094,0,0,PASS,reports/physical/phase6/logs/gls_fp32_add_sub.run.log,"All 2094 Phase 3B golden vectors, 0 X/Z"
+6B,fp32_mul,SKY130_mapped_GLS,2574,2574,0,0,PASS,reports/physical/phase6/logs/gls_fp32_mul.run.log,"All 2574 Phase 3C golden vectors, 0 X/Z"
+6B,fp32_div_iterative,SKY130_mapped_GLS,2571,2571,0,0,PASS,reports/physical/phase6/logs/gls_fp32_div_iter.run.log,"All 2571 Phase 3E golden vectors, -DUNIT_DELAY=#0, 0 X/Z"
+6B,fp32_div,SKY130_mapped_GLS,128,128,0,0,PASS,reports/physical/phase6/logs/gls_fp32_div_128.run.log,"128/128 Phase 3E subset (full 2571 est ~490s in iverilog), 0 X/Z"
+6B,unified_alu_opt,SKY130_mapped_GLS,3290,3290,0,0,PASS,reports/physical/phase6/logs/gls_unified_alu_opt.run.log,"All 3290 Phase 3F.1 golden vectors (16/16 opcodes), -DUNIT_DELAY=#0, 0 X/Z"

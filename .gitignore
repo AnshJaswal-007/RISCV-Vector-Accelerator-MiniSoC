@@ -1,0 +1,30 @@
+# Build and simulation outputs
+*.vvp
+*.vcd
+*.fst
+*.lxt*
+*.elf
+*.bin
+*.map
+*.dis
+*.o
+__pycache__/
+*.pyc
+sim/
+
+# External repositories and reference PDFs (fetch separately; see THIRD_PARTY_NOTICES.md)
+reference_upstream/
+third_party/
+docs/reference/*.pdf
+*:Zone.Identifier
+
+# PDK files and large generated netlists (fetch separately; see THIRD_PARTY_NOTICES.md)
+physical/phase6/pdk/*.lib
+physical/phase6/pdk/sky130_fd_sc_hd_gls.v
+physical/phase6/pdk/gls_cache/
+physical/phase6/netlists/
+
+# Editor / OS clutter
+.vscode/
+.idea/
+.DS_Store

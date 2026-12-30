@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390">
+<rect width="760" height="390" fill="#FFFFFF"/>
+<text x="380.0" y="30" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#1F2933">Combinational vs Iterative FP32 Divider (Yosys 0.33)</text>
+<text x="380.0" y="50" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#5C6B73">Structural generic cells and flattened topological gate depth (ltp -noff); NOT delay/Fmax</text>
+<text x="215.0" y="83" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1F2933">Generic Cell Count</text>
+<line x1="85" y1="315.0" x2="345" y2="315.0" stroke="#DCE1E7"/>
+<text x="77" y="319.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">0</text>
+<line x1="85" y1="260.0" x2="345" y2="260.0" stroke="#DCE1E7"/>
+<text x="77" y="264.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">3,000</text>
+<line x1="85" y1="205.0" x2="345" y2="205.0" stroke="#DCE1E7"/>
+<text x="77" y="209.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">6,000</text>
+<line x1="85" y1="150.0" x2="345" y2="150.0" stroke="#DCE1E7"/>
+<text x="77" y="154.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">9,000</text>
+<line x1="85" y1="95.0" x2="345" y2="95.0" stroke="#DCE1E7"/>
+<text x="77" y="99.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">12,000</text>
+<line x1="85" y1="95" x2="85" y2="315" stroke="#1F2933"/>
+<line x1="85" y1="315" x2="345" y2="315" stroke="#1F2933"/>
+<rect x="114.0" y="118.8" width="72" height="196.2" fill="#C44536"/>
+<text x="150.0" y="111.8" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">10,701</text>
+<text x="150.0" y="333" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1F2933">fp32_div</text>
+<text x="150.0" y="346" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1F2933">(comb)</text>
+<rect x="244.0" y="269.0" width="72" height="46.0" fill="#2A9D8F"/>
+<text x="280.0" y="262.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">2,509 (-76.55%)</text>
+<text x="280.0" y="333" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1F2933">fp32_div_iter</text>
+<text x="280.0" y="346" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1F2933">(197 FFs)</text>
+<text x="570.0" y="83" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1F2933">Flattened Logic Depth (ltp -noff)</text>
+<line x1="440" y1="315.0" x2="700" y2="315.0" stroke="#DCE1E7"/>
+<text x="432" y="319.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">0</text>
+<line x1="440" y1="260.0" x2="700" y2="260.0" stroke="#DCE1E7"/>
+<text x="432" y="264.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">137</text>
+<line x1="440" y1="205.0" x2="700" y2="205.0" stroke="#DCE1E7"/>
+<text x="432" y="209.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">275</text>
+<line x1="440" y1="150.0" x2="700" y2="150.0" stroke="#DCE1E7"/>
+<text x="432" y="154.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">412</text>
+<line x1="440" y1="95.0" x2="700" y2="95.0" stroke="#DCE1E7"/>
+<text x="432" y="99.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">550</text>
+<line x1="440" y1="95" x2="440" y2="315" stroke="#1F2933"/>
+<line x1="440" y1="315" x2="700" y2="315" stroke="#1F2933"/>
+<rect x="469.0" y="124.2" width="72" height="190.8" fill="#C44536"/>
+<text x="505.0" y="117.2" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">477</text>
+<text x="505.0" y="333" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1F2933">fp32_div</text>
+<text x="505.0" y="346" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1F2933">(comb)</text>
+<rect x="599.0" y="293.8" width="72" height="21.2" fill="#2A9D8F"/>
+<text x="635.0" y="286.8" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">53 (-88.89%)</text>
+<text x="635.0" y="333" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1F2933">fp32_div_iter</text>
+<text x="635.0" y="346" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#1F2933">(seq-bounded)</text>
+<text x="380.0" y="370" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#5C6B73">Trade-off: finite FDIV takes 29 elapsed periods (30 incl. edges) vs single-cycle comb; special FDIV takes 1 elapsed period.</text>
+</svg>

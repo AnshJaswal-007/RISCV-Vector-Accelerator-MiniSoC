@@ -1,0 +1,28 @@
+phase,target,test_type,checks,passed,failed,unexpected_xz,source_log,status,limitations_notes
+Phase 1,upstream ALU (integer),baseline_char,68,54,14,N/A,reports/baseline/tb_alu_int_baseline.run.log,BUGS_REPRODUCED,"14 reproduced upstream bugs, 0 unexpected"
+Phase 1,upstream Top_Module_4_ALU,baseline_char,26,21,5,N/A,reports/baseline/tb_top_4alu_baseline.run.log,BUGS_REPRODUCED,"5 reproduced iCE=0 B-corruption bugs, 0 unexpected"
+Phase 3A,upstream ALU (FP32),baseline_char,80,32,48,N/A,reports/baseline/tb_alu_fp_baseline.run.log,BUGS_REPRODUCED,"33 repro bugs, 12 spec diffs, 3 unexpected"
+Phase 2A,integer_alu,directed+rand_vec,1688,1688,0,N/A,reports/integer_alu/tb_integer_alu.run.log,PASS,Not formal/exhaustive; unsigned carry Overflow
+Phase 2B,vector_integer_alu,directed+rand_seq,576,576,0,0,reports/vector_integer_alu/tb_vector_integer_alu.run.log,PASS,Outputs + A/B regs checked for X/Z at sample edges
+Phase 3B,fp32_add_sub,directed+rand_vec,2094,2094,0,0,reports/fp32_add_sub/tb_fp32_add_sub.run.log,PASS,RNE only; limited 3-flag subset
+Phase 3C,fp32_mul,directed+rand_vec,2574,2574,0,0,reports/fp32_mul/tb_fp32_mul.run.log,PASS,RNE only; tininess after rounding
+Phase 3D,fp32_to_int32,directed+rand_vec,2559,2559,0,0,reports/fp32_to_int32/tb_fp32_to_int32.run.log,PASS,RTZ only; invalid returns 0x80000000 + Exc=1
+Phase 3E,fp32_div (comb),directed+rand_vec,2571,2571,0,0,reports/fp32_div/tb_fp32_div.run.log,PASS,RNE only; merged Exc for invalid/div-by-zero
+Phase 3F.1,unified_alu,directed+rand_vec,3290,3290,0,0,reports/unified_alu/tb_unified_alu.run.log,PASS,All 16 opcodes; output ports checked for X/Z
+Phase 3F.2,vector_unified_alu,directed+rand_vec,652,652,0,0,reports/vector_unified_alu/tb_vector_unified_alu.run.log,PASS,Outputs + A/B regs checked for X/Z
+Phase 4B,user_project_wrapper (Caravel),standalone_wrap,652,652,0,0,reports/caravel_wrapper/tb_user_project_wrapper.run.log,PASS,LA+GPIO standalone only; NO Caravel CPU/Wishbone
+Phase 4C,vector_accel_mmio (orig),bus_proto+vec,4388,4388,0,0,reports/mmio/tb_vector_accel_mmio.run.log,PASS,4164 proto + 224 vec; ready/rdata/actual X/Z
+Phase 4D,mini_soc_top (asm smoke),cpu_exec_pos,4,4,0,0,reports/soc/tb_mini_soc_pos.run.log,PASS,1135 cyc; sig=0x600d600d
+Phase 4D,mini_soc_top (asm negative),cpu_exec_neg,4,0,4,0,reports/soc/tb_mini_soc_neg.run.log,EXPECTED_FAIL,"Negative guard: sig=0xbad0dead, 4 errors"
+Phase 4E.1,mini_soc_top C INT+proto,cpu_fw_suite,88,88,0,0,reports/soc/tb_mini_soc_c_int.run.log,PASS,61961 cyc; op_cov=0xfdf0; intentional proto_err=1
+Phase 4E.1,mini_soc_top C FP+sep,cpu_fw_suite,40,40,0,0,reports/soc/tb_mini_soc_c_fp.run.log,PASS,29155 cyc; op_cov=0x020f; intentional proto_err=1
+Phase 4E.1,mini_soc_top 4 neg tests,cpu_neg_suite,4,4,0,0,reports/soc/tb_mini_soc_c_neg_bus.run.log,PASS,"bus_err, illegal_insn, misalign, corrupt_expect"
+Phase 4E.2,mini_soc_top benchmarks+demos,cpu_bench_suite,18,18,0,0,reports/benchmark/bench_add_xor.run.log,PASS,16 int kernel rows + DSP dot + FP32 demo (corr-only)
+Phase 5B.1,fp32_div_iterative,arith+proto+diff,6105,6105,0,0,reports/physical/fp32_div_iterative/tb_fp32_div_iterative.run.log,PASS,2773 arith + 3332 proto; 2779 acc = 2773 comp + 6 rst_abort; 0 diff
+Phase 5B.2,unified_alu_opt,arith+proto,6709,6709,0,0,reports/physical/optimized/tb_unified_alu_opt.run.log,PASS,3290 arith + 3419 proto; 3292 acc = 3290 comp + 2 abort
+Phase 5B.2,vector_unified_alu_opt,arith+proto,1357,1357,0,0,reports/physical/optimized/tb_vector_unified_alu_opt.run.log,PASS,658 arith + 699 proto; 660 acc = 658 comp + 2 abort
+Phase 5B.2,vector_accel_mmio_opt,bus_proto+vec,488,488,0,0,reports/physical/optimized/tb_vector_accel_mmio_opt.run.log,PASS,exec_disp=227 = 226 comp + 1 rst_abort; ready/rdata X/Z
+Phase 5B.2,mini_soc_top_opt (smoke/C/neg/demo),cpu_fw_suite,8,8,0,0,reports/physical/optimized/tb_opt_smoke.run.log,PASS,1143 cyc smoke; 88+40 C; 4 neg; FP32 demo
+Phase 5B.3,vector_accel_mmio_fast,bus_proto+vec,950,950,0,0,reports/physical/fast/tb_vector_accel_mmio_fast.run.log,PASS,224x2 interfaces; 455 acc = 453 comp + 2 abort; wide X/Z mon
+Phase 5B.3,mini_soc_top_fast (smoke/C/neg),cpu_fw_suite,9,9,0,0,reports/physical/fast/tb_fast_smoke.run.log,PASS,smoke + legacy INT/FP + fast INT/FP + 4 neg
+Phase 5B.3,"Phase 5B.3 benchmarks (B,C,D,E)",cpu_bench_suite,80,80,0,0,reports/benchmark/phase5b3/benchmark_results.csv,PASS,10 sims; 80 rows; exact MMIO W/R match

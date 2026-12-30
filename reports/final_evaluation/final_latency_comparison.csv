@@ -1,0 +1,19 @@
+module,operation,elapsed_periods_to_valid,inclusive_rising_edges_to_valid,elapsed_to_handshake_no_bp,initiation_interval_elapsed,bus_spacing_note,evidence
+fp32_div_iterative,Special FDIV (NaN/Inf/0/div0),1,2,2,3..35,No backpressure,sim/fp32_div_iterative/tb_fp32_div_iterative.vcd (415->425 ns)
+fp32_div_iterative,Finite FDIV,29,30,30,3..35,26 restoring iterations + norm/round,sim/fp32_div_iterative/tb_fp32_div_iterative.vcd (65->355 ns)
+unified_alu_opt,Non-FDIV (op != 2),0,1,1,2,TB printed +1 due to pre/post-NBA global_cycle,reports/physical/phase5b2_integration_report.md
+unified_alu_opt,Special FDIV,2,3,3,4,TB printed +1 due to pre/post-NBA global_cycle,reports/physical/phase5b2_integration_report.md
+unified_alu_opt,Finite FDIV,30,31,31,32,TB printed +1 due to pre/post-NBA global_cycle,reports/physical/phase5b2_integration_report.md
+vector_unified_alu_opt,Non-FDIV,1,2,2,3,TB printed +1 due to pre/post-NBA global_cycle,reports/physical/phase5b2_integration_report.md
+vector_unified_alu_opt,All-special FDIV,3,4,4,5,TB printed +1 due to pre/post-NBA global_cycle,reports/physical/phase5b2_integration_report.md
+vector_unified_alu_opt,Finite / mixed-lane FDIV,31,32,32,33,Early lanes buffered in done_mask_q,sim/optimized/tb_vector_unified_alu_opt.vcd (95->405 ns)
+vector_accel_mmio_opt,"Ordinary R/W, CLEAR_STATUS",0,1,1,2,No-gap back-to-back adds +1 ST_RESP edge,reports/physical/optimized/tb_vector_accel_mmio_opt.run.log
+vector_accel_mmio_opt,Legacy LOAD_A / LOAD_B,1,2,2,3,No-gap adds +1,reports/physical/optimized/tb_vector_accel_mmio_opt.run.log
+vector_accel_mmio_opt,Legacy EXEC (non-FDIV),3,4,4,5,No-gap adds +1,reports/physical/optimized/tb_vector_accel_mmio_opt.run.log
+vector_accel_mmio_opt,Legacy EXEC (all-special FDIV),5,6,6,7,No-gap adds +1,reports/physical/optimized/tb_vector_accel_mmio_opt.run.log
+vector_accel_mmio_opt,Legacy EXEC (finite/mixed FDIV),33,34,34,35,No-gap adds +1,sim/optimized/soc_cpu_fdiv.vcd (60855->61185 ns)
+vector_accel_mmio_fast,FAST_EXEC rejected (incomplete/bad),0,1,1,2,Preserves masks & snapshots; sets PROTO_ERR,sim/fast/tb_vector_accel_mmio_fast.vcd (845 ns)
+vector_accel_mmio_fast,FAST_EXEC (non-FDIV),5,6,6,7,Internal ST_FAST_LOAD_A->B adds +2 vs legacy EXEC,sim/fast/tb_vector_accel_mmio_fast.vcd (945->995 ns)
+vector_accel_mmio_fast,FAST_EXEC (all-special FDIV),7,8,8,9,Derived (+2 ST_FAST_LOAD_A/B over legacy spec),rtl/optimized/vector_accel_mmio_fast.v FSM
+vector_accel_mmio_fast,"FAST_EXEC (finite/mixed FDIV, standalone)",35,36,36,37,Early lanes buffered in done_mask_q,sim/fast/tb_vector_accel_mmio_fast.vcd (215->565 ns)
+vector_accel_mmio_fast,"FAST_EXEC (mixed FDIV, CPU-driven)",35,36,36,37,Bus stalled until mem_ready=1,sim/fast/soc_fast_exec.vcd (56705->57055 ns)

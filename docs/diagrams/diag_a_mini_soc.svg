@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+<defs><marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1B365D"/></marker><marker id="arrT" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2A9D8F"/></marker></defs>
+<rect width="920" height="440" fill="#FFFFFF"/>
+<text x="460.0" y="28" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16.5" font-weight="bold" fill="#1F2933">A. Complete Architecture C Mini-SoC (mini_soc_top_fast)</text>
+<text x="460.0" y="47" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.8" fill="#5C6B73">rtl/optimized/mini_soc_top_fast.v | Single clk, unified active-high synchronous rst (resetn = ~rst for PicoRV32)</text>
+<rect x="18" y="64" width="884" height="346" rx="8" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.4"/>
+<text x="32" y="84" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold" fill="#5C6B73">mini_soc_top_fast (ports: clk, rst -&gt; trap, bus_err, debug_sig[31:0], debug_sig_valid)</text>
+<rect x="38" y="128" width="210" height="145" rx="6" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+<text x="143.0" y="148" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#1B365D">u_cpu : picorv32</text>
+<text x="143.0" y="164" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">RV32I (32 regs, no M/C/IRQ)</text>
+<text x="143.0" y="178" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">ENABLE_COUNTERS = 1</text>
+<text x="143.0" y="192" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">CATCH_ILLINSN = 1</text>
+<text x="143.0" y="206" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">CATCH_MISALIGN = 1</text>
+<text x="143.0" y="220" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">PROGADDR_RESET = 0x0000_0000</text>
+<text x="143.0" y="234" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">STACKADDR      = 0x0000_4000</text>
+<text x="143.0" y="248" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">resetn = ~rst | trap -> out</text>
+<rect x="305" y="118" width="175" height="225" rx="6" fill="#FFFFFF" stroke="#2E6DA4" stroke-width="2"/>
+<text x="392.5" y="138" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#2E6DA4">Bus Decoder (comb)</text>
+<text x="392.5" y="154" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Native valid/ready bus</text>
+<text x="392.5" y="168" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">sel_ram:</text>
+<text x="392.5" y="182" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">  0x0000_0000..0x0000_3FFF</text>
+<text x="392.5" y="196" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">  aligned (addr[1:0]==00)</text>
+<text x="392.5" y="210" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">sel_accel (!mem_instr):</text>
+<text x="392.5" y="224" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">  0x4000_0000..0x4000_00FF</text>
+<text x="392.5" y="238" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">sel_dbg (!mem_instr):</text>
+<text x="392.5" y="252" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">  0x5000_0000 (wstrb 0/F)</text>
+<text x="392.5" y="266" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">sel_bus_err:</text>
+<text x="392.5" y="280" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">  complement of above</text>
+<text x="392.5" y="294" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">mem_ready = OR(all 4)</text>
+<text x="392.5" y="308" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">mem_rdata = active mux</text>
+<line x1="248" y1="175" x2="305" y2="175" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="276" y="166" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">mem_valid,addr</text>
+<line x1="248" y1="198" x2="305" y2="198" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="276" y="213" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">wdata,wstrb,instr</text>
+<line x1="305" y1="232" x2="248" y2="232" stroke="#2A9D8F" stroke-width="1.8" marker-end="url(#arrT)"/>
+<text x="276" y="247" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">mem_ready,rdata</text>
+<rect x="550" y="96" width="330" height="68" rx="6" fill="#FFFFFF" stroke="#5C6B73" stroke-width="2"/>
+<text x="715.0" y="116" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#5C6B73">u_ram : mini_soc_ram (16 KiB)</text>
+<text x="715.0" y="132" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">4096 x 32-bit | mem_wstrb[3:0] byte writes</text>
+<text x="715.0" y="146" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">$readmemh init (`ifndef SYNTHESIS only)</text>
+<rect x="550" y="178" width="330" height="82" rx="6" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="2"/>
+<text x="715.0" y="198" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#2A9D8F">u_accel : vector_accel_mmio_fast</text>
+<text x="715.0" y="214" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Legacy 0x00..0x30 + Fast banks 0x80..0xA0</text>
+<text x="715.0" y="228" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Wraps vector_unified_alu_opt (4x 32b lanes)</text>
+<text x="715.0" y="242" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Data-only (instr fetch denied -&gt; bus_err)</text>
+<rect x="550" y="274" width="330" height="56" rx="6" fill="#FFFFFF" stroke="#6C5B7B" stroke-width="2"/>
+<text x="715.0" y="294" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#6C5B7B">Debug Signature Reg (0x5000_0000)</text>
+<text x="715.0" y="310" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">dbg_sig_q[31:0], dbg_ready_q, dbg_valid_q</text>
+<rect x="550" y="342" width="330" height="52" rx="6" fill="#FFFFFF" stroke="#C44536" stroke-width="2"/>
+<text x="715.0" y="362" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#C44536">Bus Error Responder (sel_bus_err)</text>
+<text x="715.0" y="378" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">err_ready_q (1 cyc), rdata=0, sticky bus_err_q</text>
+<line x1="480" y1="130" x2="550" y2="130" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="515" y="123" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">sel_ram</text>
+<line x1="480" y1="218" x2="550" y2="218" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="515" y="211" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">sel_accel</text>
+<line x1="480" y1="302" x2="550" y2="302" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="515" y="295" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">sel_dbg</text>
+<line x1="480" y1="330" x2="550" y2="368" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="512" y="362" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">sel_bus_err</text>
+<text x="38" y="395" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" fill="#5C6B73">Note: Unmodified upstream PicoRV32 (YosysHQ, ISC license). No DMA, interrupts, PCPI, or hardware M-extension.</text>
+</svg>

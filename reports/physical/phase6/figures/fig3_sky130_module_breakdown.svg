@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+<rect width="800" height="420" fill="#FFFFFF"/>
+<text x="400.0" y="28" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#1F2933">SKY130 HD Mapped Standard-Cell Area by Arithmetic Module</text>
+<text x="400.0" y="48" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#5C6B73">Uniform Yosys 0.33 + ABC (+strash;dretime;map) | tt_025C_1v80 | Pre-layout cell area (µm²)</text>
+<line x1="165.0" y1="76" x2="165.0" y2="361" stroke="#DCE1E7"/>
+<text x="165.0" y="377" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">0k µm²</text>
+<line x1="305.0" y1="76" x2="305.0" y2="361" stroke="#DCE1E7"/>
+<text x="305.0" y="377" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">45k µm²</text>
+<line x1="445.0" y1="76" x2="445.0" y2="361" stroke="#DCE1E7"/>
+<text x="445.0" y="377" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">90k µm²</text>
+<line x1="585.0" y1="76" x2="585.0" y2="361" stroke="#DCE1E7"/>
+<text x="585.0" y="377" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">135k µm²</text>
+<line x1="725.0" y1="76" x2="725.0" y2="361" stroke="#DCE1E7"/>
+<text x="725.0" y="377" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">180k µm²</text>
+<line x1="165" y1="76" x2="165" y2="361" stroke="#1F2933"/>
+<line x1="165" y1="361" x2="725" y2="361" stroke="#1F2933"/>
+<text x="155" y="97.8" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">fp32_to_int32</text>
+<rect x="165" y="82.8" width="17.2" height="22.1" fill="#6C5B7B"/>
+<text x="188.2" y="97.8" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">5,537.8 µm² (1,107 cells)</text>
+<text x="155" y="133.4" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">fp32_add_sub</text>
+<rect x="165" y="118.4" width="39.2" height="22.1" fill="#E09F3E"/>
+<text x="210.2" y="133.4" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">12,613.3 µm² (2,569 cells)</text>
+<text x="155" y="169.1" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">fp32_div_iterative</text>
+<rect x="165" y="154.0" width="53.8" height="22.1" fill="#2A9D8F"/>
+<text x="224.8" y="169.1" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">17,302.8 µm² (2,911 cells)</text>
+<text x="155" y="204.7" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">fp32_mul</text>
+<rect x="165" y="189.6" width="125.1" height="22.1" fill="#2E6DA4"/>
+<text x="296.1" y="204.7" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">40,194.8 µm² (7,504 cells)</text>
+<text x="155" y="240.3" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">fp32_div</text>
+<rect x="165" y="225.3" width="211.0" height="22.1" fill="#C44536"/>
+<text x="382.0" y="240.3" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">67,813.8 µm² (13,507 cells)</text>
+<text x="155" y="275.9" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">integer_alu</text>
+<rect x="165" y="260.9" width="211.8" height="22.1" fill="#1B365D"/>
+<text x="382.8" y="275.9" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">68,080.3 µm² (12,934 cells)</text>
+<text x="155" y="311.6" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">unified_alu_opt</text>
+<rect x="165" y="296.5" width="385.0" height="22.1" fill="#2A9D8F"/>
+<text x="556.0" y="311.6" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">123,748.7 µm² (22,161 cells)</text>
+<text x="155" y="347.2" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1F2933">unified_alu</text>
+<rect x="165" y="332.1" width="495.7" height="22.1" fill="#C44536"/>
+<text x="666.7" y="347.2" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">159,340.3 µm² (29,641 cells)</text>
+<text x="400.0" y="402" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#5C6B73">Note: unified_alu_opt saves 35,591.6 µm² (-22.34%) vs unified_alu; fp32_mul + integer_alu dominate remaining lane area.</text>
+</svg>

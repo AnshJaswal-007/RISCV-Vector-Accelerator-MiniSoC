@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440">
+<rect width="820" height="440" fill="#FFFFFF"/>
+<text x="410.0" y="30" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#1F2933">Speedup vs Vector Length (Log Scale, Own CPU Median Baseline)</text>
+<text x="410.0" y="50" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#5C6B73">Dashed 1.0x line = break-even; ADD/XOR remain below 1.0x; MUL_LO/DOT compare vs RV32I software mul</text>
+<line x1="85" y1="345.0" x2="755" y2="345.0" stroke="#DCE1E7"/>
+<text x="77" y="349.0" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#5C6B73">0.25x</text>
+<line x1="85" y1="305.9" x2="755" y2="305.9" stroke="#DCE1E7"/>
+<text x="77" y="309.9" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#5C6B73">0.5x</text>
+<line x1="85" y1="266.7" x2="755" y2="266.7" stroke="#C44536" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="761" y="270.7" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#C44536">1.0x</text>
+<text x="77" y="270.7" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#5C6B73">1x</text>
+<line x1="85" y1="227.6" x2="755" y2="227.6" stroke="#DCE1E7"/>
+<text x="77" y="231.6" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#5C6B73">2x</text>
+<line x1="85" y1="175.9" x2="755" y2="175.9" stroke="#DCE1E7"/>
+<text x="77" y="179.9" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#5C6B73">5x</text>
+<line x1="85" y1="136.7" x2="755" y2="136.7" stroke="#DCE1E7"/>
+<text x="77" y="140.7" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#5C6B73">10x</text>
+<line x1="85" y1="97.6" x2="755" y2="97.6" stroke="#DCE1E7"/>
+<text x="77" y="101.6" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#5C6B73">20x</text>
+<line x1="85" y1="85" x2="85" y2="345" stroke="#1F2933"/>
+<line x1="85" y1="345" x2="755" y2="345" stroke="#1F2933"/>
+<text x="145.0" y="363" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#1F2933">N = 4</text>
+<text x="328.3" y="363" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#1F2933">N = 16</text>
+<text x="511.7" y="363" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#1F2933">N = 64</text>
+<text x="695.0" y="363" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#1F2933">N = 256</text>
+<polyline fill="none" stroke="#2A9D8F" stroke-width="2.2" points="145.0,156.6 328.3,123.0 511.7,109.1 695.0,105.2"/>
+<circle cx="145.0" cy="156.6" r="3.2" fill="#2A9D8F"/>
+<circle cx="328.3" cy="123.0" r="3.2" fill="#2A9D8F"/>
+<circle cx="511.7" cy="109.1" r="3.2" fill="#2A9D8F"/>
+<circle cx="695.0" cy="105.2" r="3.2" fill="#2A9D8F"/>
+<polyline fill="none" stroke="#2E6DA4" stroke-width="2.2" stroke-dasharray="5,3" points="145.0,159.4 328.3,125.4 511.7,111.1 695.0,107.1"/>
+<circle cx="145.0" cy="159.4" r="3.2" fill="#2E6DA4"/>
+<circle cx="328.3" cy="125.4" r="3.2" fill="#2E6DA4"/>
+<circle cx="511.7" cy="111.1" r="3.2" fill="#2E6DA4"/>
+<circle cx="695.0" cy="107.1" r="3.2" fill="#2E6DA4"/>
+<polyline fill="none" stroke="#1B365D" stroke-width="2.2" points="145.0,156.1 328.3,125.8 511.7,113.7 695.0,110.4"/>
+<circle cx="145.0" cy="156.1" r="3.2" fill="#1B365D"/>
+<circle cx="328.3" cy="125.8" r="3.2" fill="#1B365D"/>
+<circle cx="511.7" cy="113.7" r="3.2" fill="#1B365D"/>
+<circle cx="695.0" cy="110.4" r="3.2" fill="#1B365D"/>
+<polyline fill="none" stroke="#5C6B73" stroke-width="2.2" stroke-dasharray="5,3" points="145.0,168.9 328.3,159.4 511.7,156.2 695.0,155.6"/>
+<circle cx="145.0" cy="168.9" r="3.2" fill="#5C6B73"/>
+<circle cx="328.3" cy="159.4" r="3.2" fill="#5C6B73"/>
+<circle cx="511.7" cy="156.2" r="3.2" fill="#5C6B73"/>
+<circle cx="695.0" cy="155.6" r="3.2" fill="#5C6B73"/>
+<polyline fill="none" stroke="#E09F3E" stroke-width="2.2" points="145.0,309.2 328.3,291.7 511.7,284.0 695.0,281.6"/>
+<circle cx="145.0" cy="309.2" r="3.2" fill="#E09F3E"/>
+<circle cx="328.3" cy="291.7" r="3.2" fill="#E09F3E"/>
+<circle cx="511.7" cy="284.0" r="3.2" fill="#E09F3E"/>
+<circle cx="695.0" cy="281.6" r="3.2" fill="#E09F3E"/>
+<polyline fill="none" stroke="#6C5B7B" stroke-width="2.2" stroke-dasharray="5,3" points="145.0,312.2 328.3,293.9 511.7,285.8 695.0,283.4"/>
+<circle cx="145.0" cy="312.2" r="3.2" fill="#6C5B7B"/>
+<circle cx="328.3" cy="293.9" r="3.2" fill="#6C5B7B"/>
+<circle cx="511.7" cy="285.8" r="3.2" fill="#6C5B7B"/>
+<circle cx="695.0" cy="283.4" r="3.2" fill="#6C5B7B"/>
+<polyline fill="none" stroke="#C44536" stroke-width="2.2" stroke-dasharray="5,3" points="145.0,328.1 328.3,328.5 511.7,328.6 695.0,328.6"/>
+<circle cx="145.0" cy="328.1" r="3.2" fill="#C44536"/>
+<circle cx="328.3" cy="328.5" r="3.2" fill="#C44536"/>
+<circle cx="511.7" cy="328.6" r="3.2" fill="#C44536"/>
+<circle cx="695.0" cy="328.6" r="3.2" fill="#C44536"/>
+<line x1="45" y1="392" x2="63" y2="392" stroke="#2A9D8F" stroke-width="2.2"/>
+<text x="68" y="396" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">DOT — Fast res-only (14 tx)</text>
+<line x1="237" y1="392" x2="255" y2="392" stroke="#2E6DA4" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="260" y="396" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">DOT — Fast checked (15 tx)</text>
+<line x1="429" y1="392" x2="447" y2="392" stroke="#1B365D" stroke-width="2.2"/>
+<text x="452" y="396" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">MUL_LO — Fast checked (15 tx)</text>
+<line x1="621" y1="392" x2="639" y2="392" stroke="#5C6B73" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="644" y="396" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">MUL_LO — Orig drv 5B.2 (18 tx)</text>
+<line x1="45" y1="412" x2="63" y2="412" stroke="#E09F3E" stroke-width="2.2"/>
+<text x="68" y="416" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">ADD — Fast res-only (14 tx)</text>
+<line x1="237" y1="412" x2="255" y2="412" stroke="#6C5B7B" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="260" y="416" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">ADD — Fast checked (15 tx)</text>
+<line x1="429" y1="412" x2="447" y2="412" stroke="#C44536" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="452" y="416" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#1F2933">XOR — Orig drv 5B.2 (18 tx)</text>
+</svg>

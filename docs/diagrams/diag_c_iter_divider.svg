@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370">
+<defs><marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1B365D"/></marker><marker id="arrT" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2A9D8F"/></marker></defs>
+<rect width="900" height="370" fill="#FFFFFF"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16.5" font-weight="bold" fill="#1F2933">C. Iterative IEEE-754 Binary32 Divider (fp32_div_iterative)</text>
+<text x="450.0" y="47" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.8" fill="#5C6B73">rtl/fp32_div_iterative.v | Reuses 1 restoring compare-subtract-shift stage (26 cycles) | 2,911 SKY130 cells (197 FFs)</text>
+<rect x="28" y="92" width="130" height="150" rx="6" fill="#FFFFFF" stroke="#5C6B73" stroke-width="2"/>
+<text x="93.0" y="112" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#5C6B73">ST_IDLE (0)</text>
+<text x="93.0" y="128" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">req_ready = 1</text>
+<text x="93.0" y="142" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">resp_valid = 0</text>
+<text x="93.0" y="156" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">On req_valid:</text>
+<text x="93.0" y="170" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">latch a_reg,</text>
+<text x="93.0" y="184" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">b_reg (32b)</text>
+<rect x="185" y="92" width="145" height="150" rx="6" fill="#FFFFFF" stroke="#D9822B" stroke-width="2"/>
+<text x="257.5" y="112" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#D9822B">ST_CLASSIFY (1)</text>
+<text x="257.5" y="128" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Unpack s/e/m</text>
+<text x="257.5" y="142" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">NaN, Inf, 0,</text>
+<text x="257.5" y="156" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">div-by-zero?</text>
+<text x="257.5" y="170" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Special -> ST_RESP</text>
+<text x="257.5" y="184" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">(1 elap / 2 incl.)</text>
+<rect x="357" y="92" width="145" height="150" rx="6" fill="#FFFFFF" stroke="#2E6DA4" stroke-width="2"/>
+<text x="429.5" y="112" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#2E6DA4">ST_NORM (2)</text>
+<text x="429.5" y="128" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">calc_lzc24() norm</text>
+<text x="429.5" y="142" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Subnormal adjust</text>
+<text x="429.5" y="156" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Pre-norm [1, 2)</text>
+<text x="429.5" y="170" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">b_norm_q, rem_q</text>
+<text x="429.5" y="184" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">iter_q = 25</text>
+<rect x="529" y="92" width="145" height="150" rx="6" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="2"/>
+<text x="601.5" y="112" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#2A9D8F">ST_DIV (3)</text>
+<text x="601.5" y="128" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">1 restoring stage</text>
+<text x="601.5" y="142" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Compare-sub-shift</text>
+<text x="601.5" y="156" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">26 cycles total</text>
+<text x="601.5" y="170" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">(iter_q: 25 -&gt; 0)</text>
+<text x="601.5" y="184" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">sticky_q = |rem</text>
+<rect x="701" y="92" width="165" height="72" rx="6" fill="#FFFFFF" stroke="#6C5B7B" stroke-width="2"/>
+<text x="783.5" y="112" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#6C5B7B">ST_ROUND (4)</text>
+<text x="783.5" y="128" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Single-step RNE</text>
+<text x="783.5" y="142" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Ovf / Unf (tininess)</text>
+<rect x="701" y="185" width="165" height="72" rx="6" fill="#FFFFFF" stroke="#3A7D44" stroke-width="2"/>
+<text x="783.5" y="205" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#3A7D44">ST_RESP (5)</text>
+<text x="783.5" y="221" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">resp_valid = 1</text>
+<text x="783.5" y="235" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#1F2933">Hold until resp_ready</text>
+<line x1="158" y1="167" x2="185" y2="167" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="330" y1="167" x2="357" y2="167" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="343" y="156" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#5C6B73">finite nz</text>
+<line x1="502" y1="167" x2="529" y2="167" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="674" y1="128" x2="701" y2="128" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="783" y1="164" x2="783" y2="185" stroke="#1B365D" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M 257 242 L 257 292 L 783 292 L 783 257" fill="none" stroke="#D9822B" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+<text x="520" y="286" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#D9822B">Special-case bypass (NaN, Inf, 0, fin/0 -&gt; 1 elap. period)</text>
+<path d="M 575 92 C 575 64, 628 64, 628 92" fill="none" stroke="#2A9D8F" stroke-width="1.8" marker-end="url(#arrT)"/>
+<text x="601" y="64" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#2A9D8F">iter_q &gt; 0</text>
+<path d="M 783 257 L 783 324 L 93 324 L 93 242" fill="none" stroke="#3A7D44" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="438" y="340" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#3A7D44">resp_valid &amp;&amp; resp_ready -&gt; ST_IDLE</text>
+<text x="450.0" y="359" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" fill="#5C6B73">Finite latency: 29 elapsed periods (30 incl. edges) to resp_valid | Canonical qNaN=0x7FC0_0000 | Active-high sync rst aborts cleanly.</text>
+</svg>
